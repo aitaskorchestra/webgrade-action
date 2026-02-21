@@ -1,0 +1,9 @@
+{
+  "name": "webgrade-action",
+  "version": "1.0.0",
+  "description": "GitHub Action to audit website SEO, security, and performance",
+  "main": "index.js",
+  "dependencies": {
+    "@actions/core": "^1.10.0"
+  }
+}

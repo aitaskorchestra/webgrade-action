@@ -1,0 +1,36 @@
+name: 'Website Grade Audit'
+description: 'Audit your website for SEO, security headers, and performance issues on every deploy. Powered by GrabShot.'
+branding:
+  icon: 'shield'
+  color: 'blue'
+
+inputs:
+  url:
+    description: 'URL to audit'
+    required: true
+  threshold:
+    description: 'Minimum overall score (0-100). Fails the check if below.'
+    required: false
+    default: '0'
+  categories:
+    description: 'Categories to check (comma-separated): meta,security,performance'
+    required: false
+    default: 'meta,security,performance'
+
+outputs:
+  overall:
+    description: 'Overall score (0-100)'
+  meta:
+    description: 'Meta/SEO score'
+  security:
+    description: 'Security headers score'
+  performance:
+    description: 'Performance score'
+  issues:
+    description: 'JSON array of issues found'
+  report-url:
+    description: 'Link to full visual report'
+
+runs:
+  using: 'node20'
+  main: 'index.js'
